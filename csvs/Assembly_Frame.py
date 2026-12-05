@@ -49,10 +49,10 @@ def LocalStiffnessAssemblyTruss(bar):
     local_stiffness[2,5] = 2*E*I/L
     local_stiffness[3,3] = local_stiffness[0,0]
     local_stiffness[3,4] = local_stiffness[0,1]
-    local_stiffness[3,5] = -local_stiffness[2,3]
+    local_stiffness[3,5] = (6*E*I/L**2)*lambday
     local_stiffness[4,4] = local_stiffness[1,1]
-    local_stiffness[4,5] = -local_stiffness[2,4]
-    local_stiffness[5,5] = local_stiffness[2,2]
+    local_stiffness[4,5] = -(6*E*I/L**2)*lambdax
+    local_stiffness[5,5] = 4*E*I/L
 
     for i in range(0,6):
         for j in range(i+1,6):
