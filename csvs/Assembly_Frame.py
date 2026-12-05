@@ -56,13 +56,13 @@ def LocalStiffnessAssemblyTruss(bar):
     return local_stiffness
 
 # local element stiffness matrix for a frame element
-def LocalStiffnessAssemblyFrame(bar):
+def LocalStiffnessAssemblyFrame(beam):
     local_stiffness = np.zeros((6, 6))
-    A = bar.A
-    E = bar.E
-    I = bar.I
-    L = bar.Length()
-    lambdax, lambday = bar.LambdaTerms()
+    A = beam.A
+    E = beam.E
+    I = beam.I
+    L = beam.Length()
+    lambdax, lambday = beam.LambdaTerms()
 
     local_stiffness[0,0] = (A*E/L)*lambdax**2 + (12*E*I/L**3)*lambday**2
     local_stiffness[0,1] = ((A*E/L) - (12*E*I/L**3))*lambdax*lambday
