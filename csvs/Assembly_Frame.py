@@ -72,9 +72,9 @@ def LocalStiffnessAssemblyFrame(beam):
     local_stiffness[0,2] = -(6 * E * I / L**2) * lambday
     local_stiffness[0,3] = -local_stiffness[0,0]
     local_stiffness[0,4] = -local_stiffness[0,1]
-    local_stiffness[0,5] = local_stiffness[0,2]
+    local_stiffness[0,5] = -local_stiffness[0,2]
     local_stiffness[1,1] = (A * E / L * lambday**2) + (12 * E * I / L**3 * lambdax**2)
-    local_stiffness[1,2] = (6 * E * I / L**2) * lambdax
+    local_stiffness[1,2] = -(6 * E * I / L**2) * lambdax
     local_stiffness[1,3] = -local_stiffness[0,1]
     local_stiffness[1,4] = -local_stiffness[1,1]
     local_stiffness[1,5] = local_stiffness[1,2]
