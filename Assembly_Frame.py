@@ -57,7 +57,7 @@ def LocalStiffnessAssemblyTruss(bar):
 
 # local element stiffness matrix for a frame element
 def LocalStiffnessAssemblyFrame(beam):
-   local_stiffness = np.zeros([6,6])
+    local_stiffness = np.zeros([6,6])
     A = beam.A
     E = beam.E
     I = beam.I
