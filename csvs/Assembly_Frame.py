@@ -57,7 +57,7 @@ def LocalStiffnessAssemblyTruss(bar):
 
 # local element stiffness matrix for a frame element
 def LocalStiffnessAssemblyFrame(beam):
-    local_stiffness = np.zeros((6, 6))
+    local_stiffness = np.zeros([6,6])
     A = beam.A
     E = beam.E
     I = beam.I
@@ -69,26 +69,25 @@ def LocalStiffnessAssemblyFrame(beam):
     local_stiffness[0,2] = -(6*E*I/L**2)*lambday
     local_stiffness[0,3] = -local_stiffness[0,0]
     local_stiffness[0,4] = -local_stiffness[0,1]
-    local_stiffness[0,5] = -(6*E*I/L**2)*lambday
+    local_stiffness[0,5] = local_stiffness[0,2]
     local_stiffness[1,1] = (A*E/L)*lambday**2 + (12*E*I/L**3)*lambdax**2
     local_stiffness[1,2] = (6*E*I/L**2)*lambdax
     local_stiffness[1,3] = -local_stiffness[0,1]
     local_stiffness[1,4] = -local_stiffness[1,1]
-    local_stiffness[1,5] = (6*E*I/L**2)*lambdax
+    local_stiffness[1,5] = local_stiffness[1,2]
     local_stiffness[2,2] = 4*E*I/L
-    local_stiffness[2,3] = (6*E*I/L**2)*lambday
-    local_stiffness[2,4] = -(6*E*I/L**2)*lambdax
+    local_stiffness[2,3] = -local_stiffness[0,2]
+    local_stiffness[2,4] = -local_stiffness[1,2]
     local_stiffness[2,5] = 2*E*I/L
     local_stiffness[3,3] = local_stiffness[0,0]
     local_stiffness[3,4] = local_stiffness[0,1]
-    local_stiffness[3,5] = (6*E*I/L**2)*lambday
+    local_stiffness[3,5] = -local_stiffness[0,2]
     local_stiffness[4,4] = local_stiffness[1,1]
-    local_stiffness[4,5] = -(6*E*I/L**2)*lambdax
-    local_stiffness[5,5] = 4*E*I/L
-    
+    local_stiffness[4,5] = -local_stiffness[1,2]
+    local_stiffness[5,5] = local_stiffness[2,2]
     for i in range(0,6):
-        for j in range(i + 1, 6):
-            local_stiffness[j, i] = local_stiffness[i, j]
+        for j in range(i+1,6):
+            local_stiffness[j,i] = local_stiffness[i,j]
 
     return local_stiffness
 
