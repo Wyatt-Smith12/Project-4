@@ -62,7 +62,7 @@ def LocalStiffnessAssemblyFrame(beam):
     E = beam.E
     I = beam.I
     L = beam.Length()
-    lambdax, lambday = beam.LambdaTerms()
+    [lambdax, lambday] = beam.LambdaTerms()
 
     local_stiffness[0,0] = (A*E/L)*lambdax**2 + (12*E*I/L**3)*lambday**2
     local_stiffness[0,1] = ((A*E/L) - (12*E*I/L**3))*lambdax*lambday
